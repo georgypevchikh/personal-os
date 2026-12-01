@@ -8,7 +8,7 @@ A local-first memory layer for working with AI agents. Plain Markdown + git; any
 2. Fill in `10-self/_home.md` (who you are) and `00-meta/current-context.md` (what is true right now).
 3. Start your agent **inside this folder**. In Claude Code the SessionStart hook injects current state automatically; other runtimes read `AGENTS.md`.
 4. Work. The agent appends a dense entry to `00-meta/sessions/YYYY-MM-DD.md` every few meaningful exchanges.
-5. Commit. The pre-commit hook stamps freshness, regenerates the block graph and blocks secrets.
+5. Optional: install the CLI (`pipx install git+https://github.com/georgypevchikh/personal-os`) and run `git init && git config core.hooksPath .githooks`. From then on every commit stamps freshness, regenerates the block graph and blocks secrets. Everything else works without it.
 
 ## Commands
 
