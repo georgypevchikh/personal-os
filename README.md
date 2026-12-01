@@ -1,5 +1,7 @@
 # Personal OS
 
+[![ci](https://github.com/georgypevchikh/personal-os/actions/workflows/ci.yml/badge.svg)](https://github.com/georgypevchikh/personal-os/actions/workflows/ci.yml) ![python](https://img.shields.io/badge/python-3.10%2B-3b5bdb) ![deps](https://img.shields.io/badge/dependencies-0-3b5bdb) ![license](https://img.shields.io/badge/license-MIT-3b5bdb)
+
 **A local-first memory layer that lets AI agents work with one person across months, tools and devices — without forgetting context, repeating mistakes, or leaking anything private.**
 
 Plain Markdown + git underneath, a small Python CLI (`pos`) on top. I have used it every day since May 2026 with three different agent runtimes and a phone. This repo is the public, generic version: the architecture, the tooling, a starter kit anyone can install, and the story of how each piece came to exist.
