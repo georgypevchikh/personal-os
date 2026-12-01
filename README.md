@@ -10,7 +10,7 @@ Plain Markdown + git underneath, a small Python CLI (`pos`) on top. I have used 
 
 - **Problem.** Every AI chat starts from zero. Context lives in your head, decisions get re-litigated, and the assistant makes the same mistake twice.
 - **Approach.** One source of truth per fact, loaded into every session automatically; the assistant's own mistakes logged as data; anything broken twice turned into a mechanism.
-- **Evidence.** 197 commits over six months · 13-block dependency graph validated on every commit · 10 decision logs · 15 catalogued assistant failure modes · cold start measured at ~10.7K tokens · 34 tests including end-to-end runs through real git hooks.
+- **Evidence.** 201 commits since May 2026 · 14-block dependency graph validated on every commit · 11 decision logs · 15 catalogued assistant failure modes · cold start measured at ~10K tokens · 36 tests including end-to-end runs through real git hooks.
 - **Judgment.** Some of the best decisions were *not* automating: no custom mobile bot when an existing client covered 90% for $0; no model in the loop where a script can decide.
 
 <p align="center"><img src="docs/img/architecture.svg" alt="Architecture" width="860"></p>
@@ -58,7 +58,7 @@ Python ≥ 3.10, standard library only.
 
 - [Architecture](docs/architecture.md) — layers, the block graph, why plain files
 - [Case studies](docs/case-studies.md) — problem → decision → mechanism, with dates
-- [Evolution](docs/evolution.md) — nine releases and what triggered each
+- [Evolution](docs/evolution.md) — every release and what triggered it
 - [Metrics](docs/metrics.md) — measured on the real vault, with an honest reading
 - [Privacy model](docs/privacy-model.md) — how this repo was built without leaking the vault
 - [Roadmap](docs/roadmap.md) — dogfooding, an AI layer under a hard $5/month cap, making it usable for anyone

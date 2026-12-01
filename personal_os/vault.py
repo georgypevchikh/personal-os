@@ -31,6 +31,8 @@ DEFAULTS: dict = {
         "current_context_days": 14,
         "folder_density_trigger": 30,
         "orphan_exempt": ["00-meta/sessions/", "00-meta/generated/", "00-meta/templates/", "90-archive/", "README.md"],
+        # Path fragments whose broken links are not reported (e.g. imported reference material, history layers).
+        "link_exempt": [],
     },
 }
 

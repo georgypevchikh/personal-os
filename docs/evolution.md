@@ -1,6 +1,6 @@
 # Evolution
 
-Six months, nine releases. Each version was triggered by a failure or a measured limit, not by a feature wish. Full reasoning for each step lives in a dated decision log in the private vault; summaries are in [case studies](case-studies.md).
+Seven months, eleven releases. Each version was triggered by a failure or a measured limit, not by a feature wish. Full reasoning for each step lives in a dated decision log in the private vault; summaries are in [case studies](case-studies.md).
 
 ![Timeline](img/timeline.svg)
 
@@ -19,6 +19,7 @@ Six months, nine releases. Each version was triggered by a failure or a measured
 | v2.5 | 2026-07-22 | Blocks didn't know other blocks changed | Machine-readable block registry, generated global state, semantic propagation contract |
 | v2.5.1 | 2026-09-23 | 63-day silent backup outage | Pre-commit stamps freshness itself instead of blocking |
 | **pos 0.1** | 2026-11-11 | The system worked for one person and one machine | Extracted into this public repo: `pos` CLI, deterministic doctor, budget meter, aggregate metrics, privacy gate, starter kit, CI |
+| **pos 0.1.1** | 2026-12-01 | Cross-checking `pos doctor` against the old manual audit: the numbers disagreed | Fixed a link-resolver bug (note names with dots), added a regression test; audit scope became an explicit `link_exempt` setting; metrics re-measured |
 
 ## What stayed constant
 

@@ -35,6 +35,12 @@ class GraphBuildTests(VaultCase):
         self.assertNotIn("20-notes/a.md", orphans)
         self.assertNotIn("Home.md", orphans, "root-level entry points are never orphans")
 
+    def test_dotted_note_names_resolve(self):
+        vault = self.minimal_vault()
+        self.write("00-meta/decisions/2026-07-22-sync-v2.5.md", "x")
+        self.write("00-meta/context.md", "[[decisions/2026-07-22-sync-v2.5]] [[2026-07-22-sync-v2.5|alias]]")
+        self.assertEqual(links.build(vault).broken, [])
+
 
 class DoctorTests(VaultCase):
     def test_fresh_kit_has_no_errors_or_warnings(self):
@@ -50,6 +56,13 @@ class DoctorTests(VaultCase):
         self.assertIn(("warn", "stale-owner"), checks)
         self.assertIn(("warn", "broken-link"), checks)
         self.assertIn(("warn", "current-context"), checks)
+
+    def test_link_exempt_scopes_broken_link_check(self):
+        vault = self.minimal_vault(doctor={"link_exempt": ["/imported/"]})
+        self.write("20-notes/imported/ref.md", "[[gone]]")
+        self.write("20-notes/live.md", "[[also-gone]]")
+        broken = [f.message for f in doctor.run(vault) if f.check == "broken-link"]
+        self.assertEqual(broken, ["20-notes/live.md -> [[also-gone]]"])
 
     def test_graph_errors_are_errors(self):
         vault = self.minimal_vault()

@@ -83,7 +83,7 @@ On commit, the hook also reports **reverse dependencies** of the changed owners 
 
 ## The `pos` CLI
 
-Python, standard library only: ~1,100 lines of code, 34 tests including end-to-end runs through the real git hook.
+Python, standard library only: ~1,100 lines of code, 36 tests including end-to-end runs through the real git hook.
 
 | Command | Replaces |
 |---|---|

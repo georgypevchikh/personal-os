@@ -132,7 +132,7 @@ footer { margin-top: 96px; color: var(--faint); font-size: 13px; border-top: 1px
 
         <text class="lbl" x="580" y="28">Owners · one per fact</text>
         <rect class="box" x="580" y="40" width="170" height="150" rx="12"/>
-        <text x="600" y="74">8 domains</text><text x="600" y="102">4 projects</text><text x="600" y="130">1 system block</text><text class="small" x="600" y="158">56 dependency edges</text>
+        <text x="600" y="74">8 domains</text><text x="600" y="102">5 projects</text><text x="600" y="130">1 system block</text><text class="small" x="600" y="158">61 dependency edges</text>
 
         <text class="lbl" x="800" y="28">Sync</text>
         <rect class="box" x="800" y="40" width="140" height="150" rx="12"/>
@@ -177,7 +177,7 @@ footer { margin-top: 96px; color: var(--faint); font-size: 13px; border-top: 1px
 
   <section>
     <div class="eyebrow">Evolution</div>
-    <h2>Nine releases, each with a trigger</h2>
+    <h2>Every release had a trigger</h2>
     <p class="sub">Blue: a release. Grey: a decision not to build. Orange: an incident.</p>
     <div class="grid2">
       <ul class="timeline" id="tl1"></ul>
@@ -188,16 +188,16 @@ footer { margin-top: 96px; color: var(--faint); font-size: 13px; border-top: 1px
   <section>
     <div class="eyebrow">Tooling</div>
     <h2>One CLI instead of a checklist</h2>
-    <p class="sub">Python, standard library only. 34 tests, including end-to-end commits through the real git hook.</p>
+    <p class="sub">Python, standard library only. 36 tests, including end-to-end commits through the real git hook.</p>
     <div class="grid2">
 <pre>$ pos doctor
 [warn ] stale-owner   learning: `active` but
                       owner untouched for 112 days
-[warn ] broken-link   … (38 found)
-doctor: 0 error, 42 warn, 31 info
+[warn ] broken-link   … (32 found)
+doctor: 0 error, 37 warn, 29 info
 
 $ pos budget
- 10,675  total (estimate)
+  9,914  total (estimate)
          target 20,000, max 25,000: ok</pre>
       <table>
         <tr><th>Command</th><th>Replaces</th></tr>
@@ -243,16 +243,16 @@ $ pos budget
 
 <script id="snapshot" type="application/json">{
   "schema": 1,
-  "generated_on": "2026-11-11",
+  "generated_on": "2026-12-01",
   "notes": {
-    "total": 229,
-    "words": 314586,
+    "total": 233,
+    "words": 317230,
     "by_area": {
       "(root)": 4,
-      "00-meta": 90,
+      "00-meta": 93,
       "10-self": 11,
       "20-learning": 10,
-      "30-projects": 44,
+      "30-projects": 45,
       "40-design-identity": 3,
       "50-work": 1,
       "60-money": 1,
@@ -262,22 +262,22 @@ $ pos budget
     }
   },
   "links": {
-    "total": 347,
-    "broken": 38,
-    "orphans": 31,
-    "notes_with_outgoing_pct": 24.5,
+    "total": 355,
+    "broken": 32,
+    "orphans": 29,
+    "notes_with_outgoing_pct": 25.3,
     "avg_outgoing": 1.52
   },
   "blocks": {
-    "total": 13,
-    "dependency_edges": 56,
+    "total": 14,
+    "dependency_edges": 61,
     "by_kind": {
       "domain": 8,
-      "project": 4,
+      "project": 5,
       "system": 1
     },
     "by_status": {
-      "active": 8,
+      "active": 9,
       "blocked": 1,
       "developing": 1,
       "live": 1,
@@ -347,6 +347,11 @@ $ pos budget
         },
         {
           "id": "P4",
+          "kind": "project",
+          "status": "active"
+        },
+        {
+          "id": "P5",
           "kind": "project",
           "status": "active"
         }
@@ -447,6 +452,10 @@ $ pos budget
         [
           "D3",
           "P4"
+        ],
+        [
+          "D3",
+          "P5"
         ],
         [
           "D4",
@@ -575,25 +584,42 @@ $ pos budget
         [
           "P4",
           "D7"
+        ],
+        [
+          "P5",
+          "D3"
+        ],
+        [
+          "P5",
+          "D1"
+        ],
+        [
+          "P5",
+          "D8"
+        ],
+        [
+          "P5",
+          "D7"
         ]
       ]
     }
   },
   "memory": {
-    "session_logs": 29,
-    "decision_logs": 10,
+    "session_logs": 30,
+    "decision_logs": 11,
     "failure_modes": 15,
     "decisions_by_month": {
       "2026-05": 4,
       "2026-07": 5,
-      "2026-09": 1
+      "2026-09": 1,
+      "2026-11": 1
     }
   },
   "git": {
-    "commits": 197,
+    "commits": 201,
     "first": "2026-05-09",
-    "last": "2026-11-11",
-    "active_days": 30,
+    "last": "2026-11-28",
+    "active_days": 32,
     "longest_gap_days": 63,
     "weekly": {
       "2026-W19": 19,
@@ -623,11 +649,13 @@ $ pos budget
       "2026-W43": 0,
       "2026-W44": 0,
       "2026-W45": 10,
-      "2026-W46": 7
+      "2026-W46": 9,
+      "2026-W47": 0,
+      "2026-W48": 2
     }
   },
   "orientation": {
-    "tokens_estimate": 10675,
+    "tokens_estimate": 9914,
     "target": 20000,
     "max": 25000
   }
@@ -653,7 +681,7 @@ const stories = [
   ["2026-07", "A change didn't reach what depended on it", "One owner per fact stopped contradictions, not stale consumers.", "Block registry + generated state. Code checks structure; meaning stays with the agent, by design."],
   ["2026-09", "Backups silently stopped for 63 days", "A date rule rejected every auto-commit; the plugin hid the error.", "Guards may fix or fail loudly — never block silently. The hook now stamps the date itself."],
   ["2026-07", "Chose not to build a mobile bot", "The obvious answer was a bot with hosting and 1–2 weeks of work.", "An existing client over the same git repo covered ~90% for $0. The best automation was the one I didn't write.", true],
-  ["2026-11", "The audit was a manual checklist", "An LLM counted files instead of judging.", `pos doctor. First run: 3 “active” domains untouched for 112 days, ${S.links.broken} broken links.`],
+  ["2026-11", "The audit was a manual checklist", "An LLM counted files instead of judging.", "pos doctor. First run: 3 “active” domains untouched for 112 days. Checked against the old audit, it also caught a bug in itself."],
 ];
 const storiesEl = document.getElementById("stories");
 stories.forEach(([d, t, p, m, no]) => storiesEl.append(el("div", { className: "card story" }, `

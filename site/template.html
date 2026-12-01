@@ -132,7 +132,7 @@ footer { margin-top: 96px; color: var(--faint); font-size: 13px; border-top: 1px
 
         <text class="lbl" x="580" y="28">Owners · one per fact</text>
         <rect class="box" x="580" y="40" width="170" height="150" rx="12"/>
-        <text x="600" y="74">8 domains</text><text x="600" y="102">4 projects</text><text x="600" y="130">1 system block</text><text class="small" x="600" y="158">56 dependency edges</text>
+        <text x="600" y="74">8 domains</text><text x="600" y="102">5 projects</text><text x="600" y="130">1 system block</text><text class="small" x="600" y="158">61 dependency edges</text>
 
         <text class="lbl" x="800" y="28">Sync</text>
         <rect class="box" x="800" y="40" width="140" height="150" rx="12"/>
@@ -177,7 +177,7 @@ footer { margin-top: 96px; color: var(--faint); font-size: 13px; border-top: 1px
 
   <section>
     <div class="eyebrow">Evolution</div>
-    <h2>Nine releases, each with a trigger</h2>
+    <h2>Every release had a trigger</h2>
     <p class="sub">Blue: a release. Grey: a decision not to build. Orange: an incident.</p>
     <div class="grid2">
       <ul class="timeline" id="tl1"></ul>
@@ -188,16 +188,16 @@ footer { margin-top: 96px; color: var(--faint); font-size: 13px; border-top: 1px
   <section>
     <div class="eyebrow">Tooling</div>
     <h2>One CLI instead of a checklist</h2>
-    <p class="sub">Python, standard library only. 34 tests, including end-to-end commits through the real git hook.</p>
+    <p class="sub">Python, standard library only. 36 tests, including end-to-end commits through the real git hook.</p>
     <div class="grid2">
 <pre>$ pos doctor
 [warn ] stale-owner   learning: `active` but
                       owner untouched for 112 days
-[warn ] broken-link   … (38 found)
-doctor: 0 error, 42 warn, 31 info
+[warn ] broken-link   … (32 found)
+doctor: 0 error, 37 warn, 29 info
 
 $ pos budget
- 10,675  total (estimate)
+  9,914  total (estimate)
          target 20,000, max 25,000: ok</pre>
       <table>
         <tr><th>Command</th><th>Replaces</th></tr>
@@ -262,7 +262,7 @@ const stories = [
   ["2026-07", "A change didn't reach what depended on it", "One owner per fact stopped contradictions, not stale consumers.", "Block registry + generated state. Code checks structure; meaning stays with the agent, by design."],
   ["2026-09", "Backups silently stopped for 63 days", "A date rule rejected every auto-commit; the plugin hid the error.", "Guards may fix or fail loudly — never block silently. The hook now stamps the date itself."],
   ["2026-07", "Chose not to build a mobile bot", "The obvious answer was a bot with hosting and 1–2 weeks of work.", "An existing client over the same git repo covered ~90% for $0. The best automation was the one I didn't write.", true],
-  ["2026-11", "The audit was a manual checklist", "An LLM counted files instead of judging.", `pos doctor. First run: 3 “active” domains untouched for 112 days, ${S.links.broken} broken links.`],
+  ["2026-11", "The audit was a manual checklist", "An LLM counted files instead of judging.", "pos doctor. First run: 3 “active” domains untouched for 112 days. Checked against the old audit, it also caught a bug in itself."],
 ];
 const storiesEl = document.getElementById("stories");
 stories.forEach(([d, t, p, m, no]) => storiesEl.append(el("div", { className: "card story" }, `

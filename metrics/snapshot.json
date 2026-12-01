@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "generated_on": "2026-11-11",
+  "generated_on": "2026-12-01",
   "notes": {
-    "total": 229,
-    "words": 314586,
+    "total": 233,
+    "words": 317230,
     "by_area": {
       "(root)": 4,
-      "00-meta": 90,
+      "00-meta": 93,
       "10-self": 11,
       "20-learning": 10,
-      "30-projects": 44,
+      "30-projects": 45,
       "40-design-identity": 3,
       "50-work": 1,
       "60-money": 1,
@@ -19,22 +19,22 @@
     }
   },
   "links": {
-    "total": 347,
-    "broken": 38,
-    "orphans": 31,
-    "notes_with_outgoing_pct": 24.5,
+    "total": 355,
+    "broken": 32,
+    "orphans": 29,
+    "notes_with_outgoing_pct": 25.3,
     "avg_outgoing": 1.52
   },
   "blocks": {
-    "total": 13,
-    "dependency_edges": 56,
+    "total": 14,
+    "dependency_edges": 61,
     "by_kind": {
       "domain": 8,
-      "project": 4,
+      "project": 5,
       "system": 1
     },
     "by_status": {
-      "active": 8,
+      "active": 9,
       "blocked": 1,
       "developing": 1,
       "live": 1,
@@ -104,6 +104,11 @@
         },
         {
           "id": "P4",
+          "kind": "project",
+          "status": "active"
+        },
+        {
+          "id": "P5",
           "kind": "project",
           "status": "active"
         }
@@ -204,6 +209,10 @@
         [
           "D3",
           "P4"
+        ],
+        [
+          "D3",
+          "P5"
         ],
         [
           "D4",
@@ -332,25 +341,42 @@
         [
           "P4",
           "D7"
+        ],
+        [
+          "P5",
+          "D3"
+        ],
+        [
+          "P5",
+          "D1"
+        ],
+        [
+          "P5",
+          "D8"
+        ],
+        [
+          "P5",
+          "D7"
         ]
       ]
     }
   },
   "memory": {
-    "session_logs": 29,
-    "decision_logs": 10,
+    "session_logs": 30,
+    "decision_logs": 11,
     "failure_modes": 15,
     "decisions_by_month": {
       "2026-05": 4,
       "2026-07": 5,
-      "2026-09": 1
+      "2026-09": 1,
+      "2026-11": 1
     }
   },
   "git": {
-    "commits": 197,
+    "commits": 201,
     "first": "2026-05-09",
-    "last": "2026-11-11",
-    "active_days": 30,
+    "last": "2026-11-28",
+    "active_days": 32,
     "longest_gap_days": 63,
     "weekly": {
       "2026-W19": 19,
@@ -380,11 +406,13 @@
       "2026-W43": 0,
       "2026-W44": 0,
       "2026-W45": 10,
-      "2026-W46": 7
+      "2026-W46": 9,
+      "2026-W47": 0,
+      "2026-W48": 2
     }
   },
   "orientation": {
-    "tokens_estimate": 10675,
+    "tokens_estimate": 9914,
     "target": 20000,
     "max": 25000
   }

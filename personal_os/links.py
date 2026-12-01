@@ -82,7 +82,8 @@ def build(vault: Vault) -> LinkGraph:
             by_name[name[:-3]].append(f)
 
     def resolve(source: str, target: str) -> str | None:
-        candidates = [target] if PurePosixPath(target).suffix else [target + ".md", target]
+        # Try the note first: names like `release-v2.5` have a dot but no file extension.
+        candidates = [target] if target.lower().endswith(".md") else [target + ".md", target]
         if "/" in target:
             base = str(PurePosixPath(source).parent)
             for cand in candidates:

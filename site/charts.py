@@ -91,7 +91,7 @@ def activity() -> str:
 # 2. Anonymous block graph --------------------------------------------------------------
 def block_graph() -> str:
     g = S["blocks"]["graph"]
-    W, H = 960, 560
+    W, H = 960, 610
     cx, cy = 480, 300
     by_kind = {k: [n for n in g["nodes"] if n["kind"] == k] for k in ("system", "domain", "project")}
     pos = {}
@@ -200,7 +200,7 @@ def architecture() -> str:
     body = '<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="grey" d="M0,0 L10,5 L0,10 z"/></marker></defs>'
     body += title(28, 36, "Architecture", "Chat is where work happens. Files are where truth lives.")
     body += box(28, 92, 170, 140, "Runtimes", [("Claude Code", ""), ("Codex", ""), ("Cursor", ""), ("Mobile client", "")])
-    body += box(250, 92, 270, 140, f"Orientation · ~{S['orientation']['tokens_estimate'] // 1000}K tokens", [("current-context", "what is true"), ("block-state", "generated graph"), ("block-sync", "contract"), ("agent-soul", "behaviour"), ("today's log tail", "")], hot=True)
+    body += box(250, 92, 270, 140, f"Orientation · ~{S['orientation']['tokens_estimate'] / 1000:.1f}K tokens", [("current-context", "what is true"), ("block-state", "generated graph"), ("block-sync", "contract"), ("agent-soul", "behaviour"), ("today's log tail", "")], hot=True)
     body += box(572, 92, 190, 140, "Owners · one per fact", [(f"{S['blocks']['by_kind'].get('domain', 0)} domains", ""), (f"{S['blocks']['by_kind'].get('project', 0)} projects", ""), (f"{S['blocks']['by_kind'].get('system', 0)} system block", ""), (f"{S['blocks']['dependency_edges']} edges", "")])
     body += box(812, 92, 120, 140, "Sync", [("git remote", ""), ("backup", ""), ("device sync", "")])
     body += box(250, 284, 270, 110, "Memory streams", [("session logs", "daily"), ("decision logs", "why it is so"), ("failure modes", "own mistakes")])

@@ -1,6 +1,6 @@
 # Case studies: problem → decision → mechanism
 
-Every part of this system exists because something broke. Each story below is a real incident from six months of daily use, the decision it forced, and the mechanism that now prevents it. Dates are real; private content is not included.
+Every part of this system exists because something broke. Each story below is a real incident from more than six months of daily use, the decision it forced, and the mechanism that now prevents it. Dates are real; private content is not included.
 
 The recurring principle: **if a rule is broken twice, turn it into a mechanism or delete it.** The equally important counter-principle: **automate only what a machine can judge.**
 
@@ -14,7 +14,7 @@ The recurring principle: **if a rule is broken twice, turn it into a mechanism o
 
 **Mechanism.** A `SessionStart` hook validates the block graph and injects the current state, the generated block graph, the sync contract and the tail of today's session log into every new session. Runtimes without hooks read the same files in the same order from `AGENTS.md`.
 
-**Trade-off.** Cold start is deliberately *expensive*: 10–20K tokens instead of a minimal 5K, because an agent that doesn't know a project exists makes worse decisions than one that spent a few cents reading. `pos budget` now measures it: **~10.7K tokens** on the real vault, well under the 25K ceiling.
+**Trade-off.** Cold start is deliberately *expensive*: 10–20K tokens instead of a minimal 5K, because an agent that doesn't know a project exists makes worse decisions than one that spent a few cents reading. `pos budget` now measures it: **~10K tokens** on the real vault, well under the 25K ceiling.
 
 ---
 
@@ -40,7 +40,7 @@ The recurring principle: **if a rule is broken twice, turn it into a mechanism o
 **Decision (2026-07-22).** Split sync into two layers and be explicit about which one a machine can own.
 
 **Mechanism.**
-- **Structural layer — automated.** A machine-readable registry of 13 blocks and 56 dependency edges. `pos check` validates it (missing owners, unknown dependencies, domains not reachable from the dashboard, live projects missing from current context) and derives a generated state snapshot. The pre-commit hook keeps it fresh and prints which *dependent* blocks need review.
+- **Structural layer — automated.** A machine-readable registry of 14 blocks and 61 dependency edges. `pos check` validates it (missing owners, unknown dependencies, domains not reachable from the dashboard, live projects missing from current context) and derives a generated state snapshot. The pre-commit hook keeps it fresh and prints which *dependent* blocks need review.
 - **Semantic layer — not automated, on purpose.** A script can see that a status changed; it cannot know whether a milestone turns into a durable skill or a public claim. That judgment follows an explicit event → consumer matrix that the agent applies and logs (`owner / event / propagated_to / not_applicable`).
 
 **Why this matters.** Copying facts everywhere would destroy single ownership; fully automatic semantic sync would produce confident false updates. The design draws the line where determinism ends. (The [roadmap](roadmap.md) describes how an LLM reviewer could narrow that gap later, with a hard budget.)
@@ -83,10 +83,14 @@ This is the story I'd point to for judgment: the best automation was the one I d
 
 ## 7. The health check was a checklist an LLM had to walk through
 
-**Problem.** The monthly audit was a long Markdown checklist that an agent executed by hand: count files, find broken links, compare dates. Slow, inconsistent between runs, and it spent model attention on counting instead of judgment.
+**Problem.** The monthly audit was a long Markdown checklist with embedded shell snippets that an agent ran one by one: count files, check links, compare dates. Slow, easy to run differently each time, and it spent model attention on mechanics instead of judgment. Its scope rules (which folders to skip) lived as comments inside the snippets.
 
 **Decision (2026-11).** Everything on the checklist that can be decided mechanically becomes code; the agent keeps only the judgment calls.
 
 **Mechanism.** `pos doctor`: block-graph integrity, owner freshness, cold-start anchor age, snapshot drift, broken wikilinks (resolved the way Obsidian resolves them), orphans, folder-density triggers and the orientation budget.
 
-**First run on the real vault** found what months of manual audits had not flagged: three domains marked `active` that hadn't been touched for **112 days**, and **38 broken links** (mostly imported reference material). The tool's first output was a to-do list for its author.
+**First run on the real vault** (2026-11-11) produced a to-do list for its author: three domains marked `active` that hadn't been touched for **112 days**, and **38 broken links**.
+
+**Then the new tool was checked against the old one.** The manual audit reported zero broken links in the operational layer; `pos doctor`, given the same scope, reported three. The difference was a bug in `pos`: a note named like `…-v2.5` looked like a file with a `.5` extension, so its links never resolved. Fixed with a regression test (`pos 0.1.1`). The corrected whole-vault count is 32, almost all in imported reference material and history layers the manual audit deliberately skips; in the operational layer both tools now agree on zero, and that scope is an explicit `link_exempt` setting instead of a comment inside a script.
+
+The lesson is the same one the system was built on: verify the verifier before trusting its numbers.

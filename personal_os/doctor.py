@@ -72,8 +72,10 @@ def run(vault: Vault, today: date | None = None) -> list[Finding]:
 
     # 5. Link graph.
     lg = links.build(vault)
+    exempt = cfg["link_exempt"]
     for note, target in lg.broken:
-        findings.append(Finding("warn", "broken-link", f"{note} -> [[{target}]]"))
+        if not any(fragment in note for fragment in exempt):
+            findings.append(Finding("warn", "broken-link", f"{note} -> [[{target}]]"))
     for note in lg.orphans(cfg["orphan_exempt"]):
         findings.append(Finding("info", "orphan", f"{note} has no inbound links"))
 
